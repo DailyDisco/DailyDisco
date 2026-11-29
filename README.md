@@ -24,7 +24,7 @@ I began freelancing and consulting in 2021 and founded Lumara in 2025. I work as
 
 ## Infrastructure I run
 
-- **Local AI:** eight NVIDIA RTX 3090 GPUs with 192 GiB of combined GPU memory (plus an RTX A6000 48 GB worker on Proxmox), serving via TabbyAPI + ExLlamaV3 and vLLM behind an OpenAI-compatible gateway for coding agents.
+- **Local AI (9 GPUs, 240 GiB VRAM):** an eight-RTX-3090 workstation (192 GiB) running 1x `Qwen3.8-Flash-Next` via TabbyAPI + ExLlamaV3 (4 GPUs) and 2x `Inkling-2-Mini` worker instances via vLLM (4 GPUs), paired with a 1x `Inkling-2-Mini` long-context worker on an RTX A6000 (48 GiB) in Proxmox. Fronted by LiteLLM as a unified OpenAI-compatible gateway for coding agents across the fleet.
 - **Homelab:** Proxmox VMs, Linux, Docker Compose and Caddy. I maintain provisioning scripts with Tailscale-only SSH, metrics and logs from first boot.
 - **Developer tooling:** shared agent configuration across Linux, macOS and Windows, with preview, verification and rollback. A Go service with an embedded React frontend monitors scheduled automations.
 
@@ -39,7 +39,7 @@ I began freelancing and consulting in 2021 and founded Lumara in 2025. I work as
 
 I measure performance changes, test failure and recovery paths, and keep rollback practical. Data freshness, tenant boundaries and explicit failure states matter as much as the happy path.
 
-**Tools:** React, Next.js, TypeScript, Go, Python/FastAPI, PostgreSQL, Redis, AWS, Railway, Terraform, Docker, GitHub Actions, n8n, dbt, Prometheus and Grafana.
+**Tools:** React, Next.js, TypeScript, Go, Python/FastAPI, PostgreSQL, Redis, AWS, Railway, Terraform, Docker, GitHub Actions, LiteLLM, vLLM, n8n, dbt, Prometheus and Grafana.
 
 **Certifications:** AWS Certified Developer - Associate and AWS Certified Cloud Practitioner.
 
